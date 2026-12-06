@@ -1,0 +1,253 @@
+/* ---------- متغیرها ---------- */
+:root {
+  --bg-from: #eef2ff;
+  --bg-to: #fdf2f8;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --primary-soft: #e0e7ff;
+  --border: #e5e7eb;
+  --radius: 28px;
+  --shadow: 0 8px 30px rgba(79, 70, 229, 0.12);
+  --font: "Vazirmatn", "IranYekan", Tahoma, system-ui, sans-serif;
+}
+
+/* ---------- ریست ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- کلمات شناور ---------- */
+.floating-words {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fw {
+  position: absolute;
+  color: var(--primary);
+  opacity: 0.1;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-18px); }
+}
+
+/* ---------- چیدمان اصلی ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 680px);
+  margin-inline: auto;
+  padding-block: 12vh 48px;
+}
+
+/* ---------- نوار جستجو ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.search__input::placeholder {
+  color: var(--muted);
+}
+
+.search__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.search__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.search__btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.search__btn--main {
+  color: #fff;
+  background: var(--primary);
+}
+
+.search__btn--main:hover {
+  color: #fff;
+  background: #4338ca;
+}
+
+/* مهم: بدون این، SVGها کل صفحه را پر می‌کنند */
+.search__btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search__divider {
+  width: 1px;
+  height: 22px;
+  margin-inline: 4px;
+  background: var(--border);
+}
+
+/* ---------- کارت نتیجه ---------- */
+.dictionary-result {
+  margin-top: 24px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dictionary-result[hidden] {
+  display: none;
+}
+
+.dictionary-result__word {
+  display: inline-block;
+  margin: 0 12px 0 0;
+  font-size: 2rem;
+  text-transform: capitalize;
+}
+
+.dictionary-result__speech {
+  display: inline-block;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+.dictionary-result__pronunciation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+.dictionary-result__audio {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--primary-soft);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.dictionary-result__audio:hover {
+  transform: scale(1.1);
+}
+
+.dictionary-result__audio[hidden] {
+  display: none;
+}
+
+.dictionary-result__definitions {
+  margin: 0 0 16px;
+  padding-inline-start: 1.25rem;
+  line-height: 1.7;
+  text-align: left; /* متن انگلیسی ltr */
+}
+
+.dictionary-result__definitions li + li {
+  margin-top: 8px;
+}
+
+.dictionary-result__plural {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+.dictionary-result__plural b {
+  color: var(--text);
+}
+
+.dictionary-result__error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.dictionary-result__error[hidden] {
+  display: none;
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 640px) {
+  .container { padding-block-start: 8vh; }
+  .dictionary-result { padding: 20px; }
+  .dictionary-result__word { font-size: 1.6rem; }
+  .fw { font-size: 60% !important; } /* اینلاین را کوچک می‌کند */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw { animation: none; }
+}

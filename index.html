@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dictionary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="floating-words" aria-hidden="true">
+    <span class="fw" style="top:2%;  left:35%;  font-size:28px; animation-delay:0s">love</span>
+    <span class="fw" style="top:7%;  left:30%;  font-size:44px; animation-delay:-2s">fast</span>
+    <span class="fw" style="top:14%; right:16%; font-size:30px; animation-delay:-4s">سلام</span>
+    <span class="fw" style="top:28%; left:20%;  font-size:72px; animation-delay:-1s">hello</span>
+    <span class="fw" style="top:34%; left:0;    font-size:46px; animation-delay:-3s">سریع</span>
+    <span class="fw" style="top:48%; right:25%; font-size:34px; animation-delay:-5s">جلوه</span>
+    <span class="fw" style="top:60%; right:5%;  font-size:40px; animation-delay:-2.5s">عشق</span>
+    <span class="fw" style="top:87%; left:60%;  font-size:42px; animation-delay:-1.5s">غمخوار</span>
+  </div>
+
+  <main class="container">
+
+
+    <form class="search" role="search" id="search">
+      <input type="text" class="search__input" id="search__input"
+             placeholder="یک لغت انگلیسی بنویسید" autocomplete="off">
+
+      <div class="search__tools">
+        <button type="button" class="search__btn" aria-label="میکروفون">
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button type="button" class="search__btn" aria-label="کیبورد">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+        </button>
+        <span class="search__divider"></span>
+        <button type="submit" class="search__btn search__btn--main" aria-label="جستجو">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="dictionary-result" id="dictionary-result" hidden>
+      <h2 class="dictionary-result__word" id="result-word" lang="en" dir="ltr"></h2>
+      <span id="resultSpeech" class="dictionary-result__speech" lang="en" dir="ltr"></span>
+
+      <p class="dictionary-result__pronunciation" dir="ltr">
+        <span id="result-phonetic" lang="en"></span>
+        <button type="button" id="play-pronunciation"
+                class="dictionary-result__audio" aria-label="پخش تلفظ">
+          <span aria-hidden="true">🔊</span>
+        </button>
+      </p>
+
+      <ul class="dictionary-result__definitions" id="definition-list" lang="en" dir="ltr"></ul>
+
+      <p class="dictionary-result__plural">
+        شکل جمع: <b id="result-plural" lang="en" dir="ltr"></b>
+      </p>
+
+      <p class="dictionary-result__error" id="result-error" hidden></p>
+    </div>
+
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
